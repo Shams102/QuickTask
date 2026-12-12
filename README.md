@@ -509,6 +509,20 @@ curl -X DELETE http://localhost:5000/api/tasks/<TASK_ID>
 
 ## 12. AI Development Experience – Code0
 
-> **Status:** *Pending documentation.*
+CodeZero was used throughout the development and improvement of QuickTask to understand the existing codebase, review API implementation, improve backend reliability, and validate functionality.
+
+Development Activities
+
+Codebase Understanding: Used CodeZero to analyze the MERN architecture, understand the frontend and backend folder structures, and trace the task creation request lifecycle from React through Express and MongoDB.
+
+API Review: Used CodeZero to review CRUD endpoints and identify potential issues involving request validation, query parameters, error handling, and inconsistent API responses.
+
+Backend Improvements: Used CodeZero to implement stricter request-body validation, reject unknown fields, improve defensive handling of malformed requests, normalize query filters, and standardize error responses.
+
+Automated Testing: Used CodeZero to create backend API tests covering CRUD operations, validation, filtering, error handling, and edge cases. The resulting test suite passed all 30 tests.
+
+Experience
+
+CodeZero helped accelerate codebase understanding, identify implementation gaps, and improve backend reliability. Its suggestions were reviewed before implementation, and the resulting changes were verified through automated testing.
 
 This section will document the AI-assisted development workflow, prompt iteration, architectural decisions, debugging observations, and lessons learned while building QuickTask with Code0.
