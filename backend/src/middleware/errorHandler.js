@@ -9,6 +9,10 @@ export function notFound(req, res) {
  * Centralized Express error handler mapping Mongoose and application errors to HTTP status codes.
  */
 export function errorHandler(err, _req, res, _next) {
+  if (res.headersSent) {
+    return _next(err);
+  }
+
   if (err.name === 'ValidationError') {
     const errors = Object.fromEntries(
       Object.entries(err.errors).map(([field, detail]) => [field, detail.message])
@@ -34,4 +38,3 @@ export function errorHandler(err, _req, res, _next) {
     message: statusCode >= 500 ? 'Internal server error.' : err.message,
   });
 }
-
