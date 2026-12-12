@@ -96,12 +96,20 @@ export async function getTaskById(req, res, next) {
  */
 export async function createTask(req, res, next) {
   try {
-    const { title, description = '', priority = 'medium' } = req.body || {};
+    const body = req.body || {};
+    const { title, description = '', priority = 'medium' } = body;
+
+    if (typeof title !== 'string' || title.trim().length === 0) {
+      return res.status(400).json({
+        message: 'Task title is required and cannot be empty.',
+        errors: { title: 'Task title is required and cannot be empty.' },
+      });
+    }
 
     const task = await Task.create({
       title: title.trim(),
       description: typeof description === 'string' ? description.trim() : '',
-      priority: String(priority).trim().toLowerCase(),
+      priority: typeof priority === 'string' ? priority.trim().toLowerCase() : 'medium',
     });
 
     const stats = await getTaskStats();
