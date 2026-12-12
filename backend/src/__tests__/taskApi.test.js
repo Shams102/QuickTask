@@ -93,9 +93,9 @@ describe('Task CRUD API', () => {
     });
 
     it('filters by status=pending', async () => {
-      await request(app).post(baseUrl).send({ title: 'A' });
+      const a = await request(app).post(baseUrl).send({ title: 'A' });
       await request(app).post(baseUrl).send({ title: 'B' });
-      const id = (await request(app).get(baseUrl)).body.tasks[0]._id;
+      const id = a.body.task._id;
       await request(app).patch(`${baseUrl}/${id}/toggle`);
       const res = await request(app).get(`${baseUrl}?status=pending`);
       expect(res.status).toBe(200);
@@ -104,9 +104,9 @@ describe('Task CRUD API', () => {
     });
 
     it('filters by status=completed', async () => {
-      await request(app).post(baseUrl).send({ title: 'A' });
+      const a = await request(app).post(baseUrl).send({ title: 'A' });
       await request(app).post(baseUrl).send({ title: 'B' });
-      const id = (await request(app).get(baseUrl)).body.tasks[0]._id;
+      const id = a.body.task._id;
       await request(app).patch(`${baseUrl}/${id}/toggle`);
       const res = await request(app).get(`${baseUrl}?status=completed`);
       expect(res.status).toBe(200);
@@ -219,7 +219,8 @@ describe('Task CRUD API', () => {
     });
 
     it('returns 400 for invalid id', async () => {
-      const res = await request(app).patch(`${baseUrl}/bad-idtoggle();
+      const res = await request(app).patch(`${baseUrl}/bad-id/toggle`);
+      expect(res.status).toBe(400);
     });
   });
 

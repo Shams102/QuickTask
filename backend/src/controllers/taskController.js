@@ -22,11 +22,19 @@ async function getTaskStats() {
  */
 export async function getTasks(req, res, next) {
   try {
+    // Explicitly reject array-valued query parameters (e.g. ?status=a&status=b)
+    const hasArrayQueryParam = Object.values(req.query).some((value) => Array.isArray(value));
+    if (hasArrayQueryParam) {
+      return res.status(400).json({
+        message: 'Query parameters must not be arrays.',
+      });
+    }
+
     const { status = 'all', priority, search } = req.query;
     const filter = {};
 
     // Normalize status to lowercase and validate allowed values
-    const normalizedStatus = status?.toLowerCase() ?? 'all';
+    const normalizedStatus = typeof status === 'string' ? status.toLowerCase() : 'all';
     if (!['all', 'pending', 'completed'].includes(normalizedStatus)) {
       return res.status(400).json({
         message: 'Invalid status filter. Allowed values: all, pending, completed.',
@@ -36,14 +44,6 @@ export async function getTasks(req, res, next) {
       filter.completed = false;
     } else if (normalizedStatus === 'completed') {
       filter.completed = true;
-    }
-
-    // Explicitly reject array-valued query parameters
-    const hasArrayQueryParam = Object.values(req.query).some((value) => Array.isArray(value));
-    if (hasArrayQueryParam) {
-      return res.status(400).json({
-        message: 'Query parameters must not be arrays.',
-      });
     }
 
     if (priority && priority !== 'all') {
