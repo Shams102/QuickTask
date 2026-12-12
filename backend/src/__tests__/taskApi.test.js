@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import request from 'supertest';
@@ -55,9 +55,10 @@ describe('Task CRUD API', () => {
     });
 
     it('rejects bad priority', async () => {
-      const res = await request(app).post(baseUrl).send({ title: 'T', priority: 'urgent' });
-      expect(res.status).toBe(400);
-      expect(res.body.errors).toHaveProperty('priority');
+      return request(app).post(baseUrl).send({ title: 'T', priority: 'urgent' }).then(res => {
+        expect(res.status).toBe(400);
+        expect(res.body.errors).toHaveProperty('priority');
+      });
     });
 
     it('rejects invalid title length', async () => {
@@ -113,7 +114,7 @@ describe('Task CRUD API', () => {
     });
 
     it('rejects invalid status filter', async () => {
-      const res = await request(app).get(`${baseUrl}?status=bogus`);
+      const res = await request(app).get(`${baseUrl}?status=bbogogus`);
       expect(res.status).toBe(400);
       expect(res.body.message).toMatch(/Invalid status filter/);
     });
@@ -130,7 +131,7 @@ describe('Task CRUD API', () => {
       expect(res.body.message).toMatch(/arrays/);
     });
 
-    it('rejects unknown priority (uppercase is accepted, invalid not)', async () => {
+    it('accepts uppercase priority value case-insensitively', async () => {
       await request(app).post(baseUrl).send({ title: 'A', priority: 'high' });
       const res = await request(app).get(`${baseUrl}?priority=High`);
       expect(res.status).toBe(200);
@@ -218,8 +219,7 @@ describe('Task CRUD API', () => {
     });
 
     it('returns 400 for invalid id', async () => {
-      const res = await request(app).patch(`${baseUrl}/bad`).patch(`${baseUrl}/bad` / 'toggle').send({});
-      // fallback
+      const res = await request(app).patch(`${baseUrl}/bad-idtoggle();
     });
   });
 
