@@ -80,7 +80,7 @@ export default function TaskModal({
       />
 
       {/* Modal Panel */}
-      <div className="relative z-10 w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl shadow-black/60">
+      <div className="relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-2xl shadow-black/60 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2
@@ -168,7 +168,7 @@ export default function TaskModal({
             <span className="mb-2 block text-sm font-medium text-slate-200">
               Priority
             </span>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
               {PRIORITY_OPTIONS.map((option) => {
                 const selected = priority === option.value;
                 return (
@@ -176,7 +176,7 @@ export default function TaskModal({
                     key={option.value}
                     type="button"
                     onClick={() => setPriority(option.value)}
-                    className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
+                    className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-medium transition sm:gap-2 sm:px-3 sm:text-sm ${
                       selected
                         ? option.activeButtonClass
                         : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'

@@ -28,28 +28,30 @@ export default function StatsGrid({ stats, isLoading }) {
   return (
     <section
       aria-label="Task statistics"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+      className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
     >
-      {cards.map(({ label, value, icon: Icon, iconWrap, subtitle }) => (
+      {cards.map(({ label, value, icon: Icon, iconWrap, subtitle }, index) => (
         <div
           key={label}
-          className="flex items-center justify-between rounded-2xl border border-slate-800/80 bg-slate-900/60 p-5 shadow-sm transition hover:border-slate-700/80"
+          className={`flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-slate-800/80 bg-slate-900/60 p-4 shadow-sm transition hover:border-slate-700/80 sm:p-5 ${
+            index === cards.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
+          }`}
         >
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
               {label}
             </p>
             {isLoading ? (
               <div className="mt-2 h-8 w-14 animate-pulse rounded-lg bg-slate-800" />
             ) : (
-              <p className="mt-1.5 text-3xl font-semibold tracking-tight tabular-nums text-white">
+              <p className="mt-1.5 text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
                 {value}
               </p>
             )}
-            <p className="mt-1 text-xs text-slate-500">{subtitle}</p>
+            <p className="mt-1 truncate text-xs text-slate-500">{subtitle}</p>
           </div>
           <div
-            className={`flex h-11 w-11 items-center justify-center rounded-xl border ${iconWrap}`}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border sm:h-11 sm:w-11 ${iconWrap}`}
           >
             <Icon className="h-5 w-5" />
           </div>

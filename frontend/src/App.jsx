@@ -176,7 +176,7 @@ export default function App() {
     'All Tasks';
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen overflow-x-hidden bg-slate-950 text-slate-100">
       <Sidebar
         statusFilter={statusFilter}
         onStatusChange={setStatusFilter}
@@ -189,21 +189,21 @@ export default function App() {
       />
 
       {/* Main Content Shell */}
-      <div className="lg:pl-64">
+      <div className="min-w-0 lg:pl-64">
         {/* Top Bar */}
         <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-3">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-4 py-3.5 sm:gap-3 sm:px-6 lg:px-8">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setMobileSidebarOpen(true)}
-                className="rounded-xl border border-slate-800 bg-slate-900 p-2 text-slate-300 hover:bg-slate-800 lg:hidden"
+                className="shrink-0 rounded-xl border border-slate-800 bg-slate-900 p-2 text-slate-300 hover:bg-slate-800 lg:hidden"
                 aria-label="Open navigation"
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <div>
-                <h1 className="text-lg font-semibold tracking-tight text-white sm:text-xl">
+              <div className="min-w-0">
+                <h1 className="truncate text-lg font-semibold tracking-tight text-white sm:text-xl">
                   {activeViewLabel}
                 </h1>
                 <p className="hidden text-xs text-slate-400 sm:block">
@@ -212,7 +212,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
               {/* Search Input */}
               <div className="relative hidden sm:block">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
@@ -286,8 +286,8 @@ export default function App() {
             </div>
 
             {/* Priority Select + Mobile Search */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="relative flex-1 sm:hidden">
+            <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:items-center">
+              <div className="relative w-full min-w-0 sm:hidden">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                 <input
                   type="search"
@@ -295,7 +295,7 @@ export default function App() {
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Search tasks..."
                   aria-label="Search tasks"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950/80 py-1.5 pl-9 pr-3 text-sm text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                  className="w-full min-w-0 rounded-xl border border-slate-800 bg-slate-950/80 py-2 pl-9 pr-3 text-sm text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
                 />
               </div>
 
@@ -306,7 +306,7 @@ export default function App() {
                 id="priority-select"
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
-                className="rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-1.5 text-xs font-medium text-slate-200 focus:border-indigo-500 focus:outline-none sm:text-sm"
+                className="w-full min-w-0 rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-2 text-xs font-medium text-slate-200 focus:border-indigo-500 focus:outline-none sm:w-auto sm:py-1.5 sm:text-sm"
               >
                 <option value="all">All Priorities</option>
                 {PRIORITY_OPTIONS.map((option) => (

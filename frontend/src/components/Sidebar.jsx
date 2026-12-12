@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   CheckCircle2,
   Clock,
@@ -26,6 +27,25 @@ export default function Sidebar({
 }) {
   const completionRate =
     stats.total > 0 ? Math.round((stats.completed / stats.total) * 100) : 0;
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onCloseMobile();
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileOpen, onCloseMobile]);
 
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-slate-900/95 border-r border-slate-800/80 px-4 py-5">
@@ -187,12 +207,18 @@ export default function Sidebar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div
+          className="fixed inset-0 z-50 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+        >
           <div
-            className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"
+            aria-hidden="true"
+            className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity"
             onClick={onCloseMobile}
           />
-          <aside className="relative z-10 w-72 max-w-[85vw]">
+          <aside className="relative z-10 h-full w-72 max-w-[85vw] overflow-y-auto shadow-2xl shadow-black/60">
             {sidebarContent}
           </aside>
         </div>

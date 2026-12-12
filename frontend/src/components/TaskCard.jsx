@@ -25,9 +25,9 @@ export default function TaskCard({
 
   return (
     <article
-      className={`group relative flex flex-col justify-between rounded-2xl border border-slate-800/80 border-l-4 ${
+      className={`group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-800/80 border-l-4 ${
         priority.accentBorderClass
-      } bg-slate-900/65 p-5 transition duration-150 hover:border-slate-700/90 hover:bg-slate-900/90 ${
+      } bg-slate-900/65 p-4 transition duration-150 hover:border-slate-700/90 hover:bg-slate-900/90 sm:p-5 ${
         task.completed ? 'opacity-75' : ''
       }`}
     >
@@ -59,7 +59,7 @@ export default function TaskCard({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3
-              className={`break-words text-base font-semibold leading-snug transition ${
+              className={`min-w-0 break-words [overflow-wrap:anywhere] text-base font-semibold leading-snug transition ${
                 task.completed
                   ? 'text-slate-400 line-through decoration-slate-500'
                   : 'text-slate-100'
@@ -78,7 +78,7 @@ export default function TaskCard({
 
           {task.description ? (
             <p
-              className={`mt-2 whitespace-pre-line break-words text-sm leading-relaxed ${
+              className={`mt-2 whitespace-pre-line break-words [overflow-wrap:anywhere] text-sm leading-relaxed ${
                 task.completed ? 'text-slate-500' : 'text-slate-400'
               }`}
             >
