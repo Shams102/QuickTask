@@ -496,11 +496,14 @@ curl -X DELETE http://localhost:5000/api/tasks/<TASK_ID>
 
 ## 11. Screenshots
 
-> Screenshots will be added after final UI capture.
+### Desktop Dashboard
+![QuickTask Dashboard](docs/screenshots/dashboard-overview.png)
 
-- **Dashboard Overview (Desktop Dark Theme)** — *Placeholder: `docs/screenshots/dashboard-overview.png`*
-- **Create / Edit Task Modal** — *Placeholder: `docs/screenshots/task-modal.png`*
-- **Mobile Responsive Drawer & Task List** — *Placeholder: `docs/screenshots/mobile-view.png`*
+### Task Creation Modal
+![Create Task Modal](docs/screenshots/task-modal.png)
+
+### Mobile Responsive View
+![QuickTask Mobile View](docs/screenshots/mobile-view.png)
 
 ---
 
