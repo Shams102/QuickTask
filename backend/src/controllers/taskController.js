@@ -25,13 +25,24 @@ export async function getTasks(req, res, next) {
     const { status = 'all', priority, search } = req.query;
     const filter = {};
 
-    if (status === 'pending') {
-      filter.completed = false;
-    } else if (status === 'completed') {
-      filter.completed = true;
-    } else if (status !== 'all') {
+    // Normalize status to lowercase and validate allowed values
+    const normalizedStatus = status?.toLowerCase() ?? 'all';
+    if (!['all', 'pending', 'completed'].includes(normalizedStatus)) {
       return res.status(400).json({
         message: 'Invalid status filter. Allowed values: all, pending, completed.',
+      });
+    }
+    if (normalizedStatus === 'pending') {
+      filter.completed = false;
+    } else if (normalizedStatus === 'completed') {
+      filter.completed = true;
+    }
+
+    // Explicitly reject array-valued query parameters
+    const hasArrayQueryParam = Object.values(req.query).some((value) => Array.isArray(value));
+    if (hasArrayQueryParam) {
+      return res.status(400).json({
+        message: 'Query parameters must not be arrays.',
       });
     }
 
@@ -72,7 +83,8 @@ export async function getTaskById(req, res, next) {
     if (!task) {
       return res.status(404).json({ message: 'Task not found.' });
     }
-    return res.status(200).json({ task });
+    const stats = await getTaskStats();
+    return res.status(200).json({ task, stats });
   } catch (err) {
     return next(err);
   }
@@ -84,7 +96,7 @@ export async function getTaskById(req, res, next) {
  */
 export async function createTask(req, res, next) {
   try {
-    const { title, description = '', priority = 'medium' } = req.body;
+    const { title, description = '', priority = 'medium' } = req.body || {};
 
     const task = await Task.create({
       title: title.trim(),
@@ -107,16 +119,16 @@ export async function updateTask(req, res, next) {
   try {
     const updates = {};
 
-    if (req.body.title !== undefined) {
+    if (typeof req.body.title === 'string') {
       updates.title = req.body.title.trim();
     }
-    if (req.body.description !== undefined) {
+    if (typeof req.body.description === 'string') {
       updates.description = req.body.description.trim();
     }
-    if (req.body.priority !== undefined) {
+    if (typeof req.body.priority === 'string') {
       updates.priority = req.body.priority.trim().toLowerCase();
     }
-    if (req.body.completed !== undefined) {
+    if (typeof req.body.completed === 'boolean') {
       updates.completed = req.body.completed;
     }
 
@@ -178,4 +190,3 @@ export async function deleteTask(req, res, next) {
     return next(err);
   }
 }
-

@@ -11,6 +11,9 @@ export function validateObjectId(req, res, next) {
   return next();
 }
 
+const ALLOWED_CREATE_FIELDS = ['title', 'description', 'priority'];
+const ALLOWED_UPDATE_FIELDS = ['title', 'description', 'priority', 'completed'];
+
 function validateTaskFields(body, { requireTitle }) {
   const errors = {};
 
@@ -49,6 +52,20 @@ function validateTaskFields(body, { requireTitle }) {
  */
 export function validateCreateTask(req, res, next) {
   const errors = validateTaskFields(req.body || {}, { requireTitle: true });
+
+  // Reject unknown fields
+  const unknownFields = Object.keys(req.body || {});
+  const invalidFields = unknownFields.filter(field => !ALLOWED_CREATE_FIELDS.includes(field));
+  if (invalidFields.length > 0) {
+    return res.status(400).json({
+      message: 'Unknown fields in request body',
+      errors: {
+        ...errors,
+        unknown_fields: invalidFields.map(f => `${f} is not allowed`),
+      },
+    });
+  }
+
   if (Object.keys(errors).length > 0) {
     return res.status(400).json({
       message: Object.values(errors)[0],
@@ -63,6 +80,17 @@ export function validateCreateTask(req, res, next) {
  */
 export function validateUpdateTask(req, res, next) {
   const body = req.body || {};
+  const unknownFields = Object.keys(body).filter(field => !ALLOWED_UPDATE_FIELDS.includes(field));
+  if (unknownFields.length > 0) {
+    return res.status(400).json({
+      message: 'Unknown fields in request body',
+      errors: {
+        ...validateTaskFields(body, { requireTitle: false }),
+        unknown_fields: unknownFields.map(f => `${f} is not allowed`),
+      },
+    });
+  }
+
   const hasUpdatableField =
     body.title !== undefined ||
     body.description !== undefined ||
@@ -84,4 +112,3 @@ export function validateUpdateTask(req, res, next) {
   }
   return next();
 }
-
